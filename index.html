@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>خلية عسل فاطمة × حسام | عيد ميلاد إلكتروني 🐝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 30% 20%, #1e5a2c, #0a2f16);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'VT323', 'Press Start 2P', monospace;
+            overflow: hidden;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        .game-container {
+            position: relative;
+            width: 1300px;
+            max-width: 96vw;
+            height: 850px;
+            max-height: 90vh;
+            background: #2c241a;
+            border-radius: 56px;
+            box-shadow: 0 30px 45px rgba(0,0,0,0.7), inset 0 2px 8px rgba(255,235,150,0.3);
+            border: 6px solid #f3bc44;
+            overflow: hidden;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .bee-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .bee {
+            position: absolute;
+            font-size: 34px;
+            filter: drop-shadow(3px 3px 2px #1f1a0e);
+            animation: flyBeeCurve linear infinite;
+            pointer-events: none;
+            text-shadow: 1px 1px 0 #442200;
+        }
+
+        @keyframes flyBeeCurve {
+            0% { transform: translateX(-20%) translateY(0px) rotate(0deg); }
+            30% { transform: translateX(30vw) translateY(-20px) rotate(8deg); }
+            70% { transform: translateX(70vw) translateY(30px) rotate(-5deg); }
+            100% { transform: translateX(110vw) translateY(10px) rotate(0deg); }
+        }
+
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #1f2e18dd;
+            backdrop-filter: blur(12px);
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #fff2c9;
+            border: 2px solid #ffcf70;
+            z-index: 30;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #2b4a1a;
+            pointer-events: none;
+        }
+
+        .points-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #000000bb;
+            backdrop-filter: blur(12px);
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            font-family: monospace;
+            color: #ffe2a4;
+            border: 2px solid #ffbb44;
+            z-index: 30;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            pointer-events: none;
+        }
+
+        .points-panel span:first-child { font-size: 1.2rem; }
+        .points-panel span:last-child { font-size: 2.3rem; color: #ffcc66; }
+
+        .signature {
+            position: absolute;
+            bottom: 15px;
+            left: 25px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: #000000aa;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: #ffdd99;
+            z-index: 32;
+            backdrop-filter: blur(5px);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2f241be6;
+            backdrop-filter: blur(20px);
+            border: 3px solid #ffaa44;
+            padding: 20px 32px;
+            border-radius: 80px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff7e0;
+            text-align: center;
+            max-width: 90%;
+            width: max-content;
+            z-index: 300;
+            box-shadow: 0 0 35px #ffaa44aa;
+            pointer-events: none;
+            white-space: pre-line;
+            line-height: 1.5;
+            direction: rtl;
+            letter-spacing: 0.5px;
+        }
+
+        .toast-pop {
+            animation: msgFloat 0.3s ease-out;
+        }
+
+        @keyframes msgFloat {
+            0% { opacity: 0; transform: translateX(-50%) scale(0.7); bottom: 18%;}
+            100% { opacity: 1; transform: translateX(-50%) scale(1); bottom: 28%;}
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 2.7rem;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 400;
+            filter: drop-shadow(0 6px 8px black);
+            animation: emojiFall linear forwards;
+        }
+
+        @keyframes emojiFall {
+            0% { top: -80px; transform: rotate(0deg); opacity: 1; }
+            100% { top: 110%; transform: rotate(400deg); opacity: 0.7; }
+        }
+
+        @media (max-width: 800px) {
+            .game-container { width: 98vw; height: 80vh; }
+            .toast-message { font-size: 0.9rem; padding: 12px 20px; white-space: normal; width: 90%;}
+            .points-panel { padding: 5px 16px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="bee-background" id="beeBackground"></div>
+    <canvas id="honeyCanvas" width="1300" height="850"></canvas>
+    <div class="info-panel">🍯 عيد ميلاد فاطمة الإلكتروني | خلية العسل السحرية 🐝</div>
+    <div class="points-panel">🍯 نقاط العسل: <span id="pointValue">0</span></div>
+    <div class="signature">🌼 صنع من قلب حسام خصيصًا لقلب فاطمه 🌼</div>
+</div>
+
+<script>
+    (function(){
+        // ----------------------------- AUDIO ENGINE -----------------------------
+        let audioContext = null;
+        function initAudio() {
+            if(audioContext) return;
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        function playSound(type, vol = 0.25) {
+            if(!audioContext) initAudio();
+            if(!audioContext) return;
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            if(type === 'click') {
+                osc.frequency.value = 860;
+                osc.type = 'square';
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+                osc.start();
+                osc.stop(now + 0.2);
+            } else if(type === 'complete') {
+                osc.frequency.value = 523.25;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+                osc.start();
+                osc.stop(now + 0.7);
+                const osc2 = audioContext.createOscillator();
+                const gain2 = audioContext.createGain();
+                osc2.connect(gain2);
+                gain2.connect(audioContext.destination);
+                osc2.frequency.value = 784;
+                osc2.type = 'sine';
+                gain2.gain.setValueAtTime(0.25, now+0.2);
+                gain2.gain.exponentialRampToValueAtTime(0.0001, now+0.9);
+                osc2.start(now+0.2);
+                osc2.stop(now+0.9);
+            } else if(type === 'rain_start') {
+                for(let i=0;i<6;i++){
+                    const oscR = audioContext.createOscillator();
+                    const gainR = audioContext.createGain();
+                    oscR.connect(gainR);
+                    gainR.connect(audioContext.destination);
+                    oscR.frequency.value = 400 + i*70;
+                    oscR.type = 'triangle';
+                    gainR.gain.setValueAtTime(0.12, now + i*0.07);
+                    gainR.gain.exponentialRampToValueAtTime(0.0001, now + 0.5 + i*0.06);
+                    oscR.start(now + i*0.07);
+                    oscR.stop(now + 0.55 + i*0.06);
+                }
+            } else if(type === 'collect') {
+                const oscC = audioContext.createOscillator();
+                const gainC = audioContext.createGain();
+                oscC.connect(gainC);
+                gainC.connect(audioContext.destination);
+                oscC.frequency.value = 1250;
+                oscC.type = 'sine';
+                gainC.gain.setValueAtTime(0.18, now);
+                gainC.gain.exponentialRampToValueAtTime(0.0001, now+0.12);
+                oscC.start();
+                oscC.stop(now+0.12);
+            }
+        }
+        document.body.addEventListener('click', ()=>{
+            if(audioContext && audioContext.state === 'suspended') audioContext.resume();
+            else if(!audioContext) initAudio();
+        }, {once: true});
+        
+        // ----------------------------- GLOBALS -----------------------------
+        let canvas = document.getElementById('honeyCanvas');
+        let ctx = canvas.getContext('2d');
+        let points = 0;
+        let allCompleted = false;
+        let raining = false;
+        let activeRainItems = [];
+        let resizeObserver = null;
+        
+        // خلايا السداسي (رقم 17)
+        const hexR = 38;
+        const hexW = hexR * 1.75;
+        const hexH = hexR * 1.9;
+        let cells = [];
+        
+        // بناء شكل 17 (تحفة فنية)
+        let startCol1X = 380, startY = 170;
+        for(let i=0; i<7; i++) cells.push({ x: startCol1X, y: startY + i * hexH * 0.86, idx: cells.length, opened: false });
+        let sevenX = 630, sevenY = 180;
+        for(let i=0; i<5; i++) cells.push({ x: sevenX + i * hexW * 0.92, y: sevenY, idx: cells.length, opened: false });
+        let slantBaseX = 630 + 4 * hexW * 0.92;
+        for(let i=1; i<=5; i++) cells.push({ x: slantBaseX - i * hexW * 0.48, y: sevenY + i * hexH * 0.82, idx: cells.length, opened: false });
+        if(cells.length > 17) cells = cells.slice(0,17);
+        while(cells.length < 17) cells.push({ x: 750 + cells.length*30, y: 590, idx: cells.length, opened: false });
+        
+        // -------------------- 17 رسالة طويلة جداً (مصرية 100% ، عيب وهزار ورومانسية) --------------------
+        const messages = [
+            "ثموتي يبنت بابي 🥲🫂💗\nأول مرة قولتيلي \"انطيني طيزك\" عرفت إنك ملكة الدلع والجرأة. أنا بقيت مجنون بالكلام العيب اللي بينا، وبفكر في اليوم اللي ألمسك فيه هناك.. إنتِ عارفة المكان اللي يخليني أطير. يا ريتني جنبك دلوقتي أقولك كلام يخلي وجهك يتفاح 🫦😈",
+            "سوسة بتاعتي 🐝🍯🎀\nبسببك ختمت القرآن لأول مرة وصليت مية ركعة في ليلة القدر وأنا بدعي ليكي بالاسم. إنتِ السبب اللي خلاني أبطل حاجات كتير وافتح سجل اليوتيوب عشان الاقتراحات كلها قرآن بدل الدم. أنا بحبك حب يخليني أعيط قدامك وأنا راجل، دي أول مرة حد يشوف ضعفي 🥺🩷",
+            "فطيمة يا فطم 😭💢💥\nفاكر أول مرة قولتِلي ضلوفف أفوهن وثيثوتي؟ ضحكت من قلبي وحسيت إني بعرفك من آلاف السنين. إنتِ اللي غيرتي حياتي وخليتني أتوب وأصلي الفجر. وحشتيني أوي لدرجة إني بعيط في سجادة الصلاة ونا بدعي ربنا يلمنا سوا. تعالي جنبي أقولك كل حاجة وأحضنك ضمة تكسر الضلوع 🫂💋",
+            "يماي العين 🌚💋❤️‍🩹\nبتغير عليكي من أي حد حتى لو كومنت عابر. نفسي أكون واقف قدامك وأبوس رقبتك قدام الناس عشان يعرفوا إنك ملكتي. أنا بحب الطريقة اللي بتكلميني فيها، لما تقولي \"تعالا هنا\" قلبي يوقف. وحشتيني والله، وحشتيني أوي لدرجة إني بسمع صوتك تسجيل وأنا بنام 😩🌙",
+            "ثيثوتي 🙄🌀🩵\nفاكر لما قلتِلي انطيني طيزك وأنا اتكسفت؟ دلوقتي بقيت أنا اللي بطلب كده وبنهزر زي العيال الصغيرة. أنتِ اللي خلتيني أحب العيب لأنك أنتِ. بحبك حب مش طبيعي، وعايز أقولك إن كل ما أفتكر كلمة \"وافثه\" بابتسم وقلبي يدق. يا ريتني جمبك ألمس شعرك وأشم ريحة عنيكي 🥥🌼",
+            "حبيبتي الإلكترونية 🥺💛🩵\nلولا انتي مكنتش هعرف إن الحب الإلكتروني يبقى أقوى من الواقع. انتِ علمتيني إن البعد مش فارق لما تكون الأرواح متشابكة. أنا عايز أتجوز عشان أحضنك كل يوم وأصحى جنبك. نفسي أسمعك بتقولي كلام العيب ده وأنا شايف عيونك. تعالي نحقق الأحلام سوا 🤲🏻👰🏻‍♀️",
+            "وحشتيني 😩💢👉🏻👈🏻\nوحشتيني أوي يا فاطمة، مش قادر أتخيل يوم من غير رسايل الصبح. أنتِ خليتيني أبقى راجل أحسن وأتحدى نفسي عشانك. لما بسمع صوتك بطنيني كل حاجة وبنسی الدنيا. تعالي جنبي حتى لو أونلاين، أنا هنا ناطرك ومستني اليوم اللي أقولك فيه كل الكلام ده وأنا ماسك إيدك 🫶🏻",
+            "ياروحي 😝🙂‍↔️🫦\nعايز أقولك حاجة: أنا بموت في القبلات وبموت في الحتت العيب اللي بينا. لما تقولي \"لا تعمل كده\" ببقى عايز أعمل أكتر وأجنن. أنتِ بتفهميني من غير كلام، وبتعرفي إمتى زعلان وإمتى عايز أهزر. كل سنة وانتي ملكتي وأجمل هدية جاتلي في الدنيا 🍯🐝",
+            "تفولاتي 🍑🥥🌷\nبفكر فيكي كل يوم وأنا بسوق وأنا بشتغل، حتى في صلاتي بدعي ليكي بالاسم. أنتِ السبب اللي خلاني أحب أصلي الفجر عشان أدعي ربنا يجمعني بيكي. أنا عايز أكون جنبك وأحس بدفا قلبك ويا ريتني أقدر ألمس بطنك وأحط راسي على صدرك. سامحيني لو قصرت، أنتِ أغلى ما عندي ❤️‍🩹",
+            "بنتي 🐝🩷🎀\nأنتِ بنتي وصاحبتي وحبيبتي. بحس إني طفل جنبك وراجل كبير في نفس الوقت. أنتِ الوحيدة اللي عرفت تطلع الجانب العاطفي فيا، تخلي راجل زيي يعيط قدامك. فخور إني لقيت حد زيك في دنيا قليلة فيها الحب الحقيقي. ياريت الزمن يعدي بسرعة ونبقى في بيت واحد وولاد 🏠👶🏻",
+            "ثموت الروح 😮‍💨💢🌀\nعايز أقولك إن كل كلمة عيب بنقولها لبعض بتبقى طاهرة لأنها جاية من القلب. انتِ اللي علمتيني إن العلاقة الحقيقية مشاركة بكل حاجة حتى العيب. بحب لما تقولي \"هات طيزك\" وأنا أموت ضحك وقلبي يرقص. أنتِ طفلة وست وكل حاجة بنفس الوقت. بحبك فوق ما تتخيلي 🫶💥",
+            "حبيبتي 😋💋🙂‍↔️\nمش عارف أعبر قد إيه إنتِ مميزة. غيرتي طريقة تفكيري، وغيرتي ذوقي في الأكل واللبس، حتى الأغاني اللي بسمعها بقت كلها عن الحب عشانك. عايز أكون جنبك في كل لحظة، ألمس شعرك وأحضنك ضمة تخرج الروح. وحشتيني يا عمري، وحشتيني أوي أوي 😭💗",
+            "يامايه 🌀🩵💙\nكل ما أشوف نحلة بتذكرك، كل ما أشوف عسل بتذكر طعم قبلاتك. أنتِ اللي خلتيني أحب رمضان عشان كنتِ جنبي فيه. الليلة اللي صليت فيها مية ركعة كنتِ معايا بالروح، كنت بحس إن جنبي ملاك بيصلي. أنتِ نور حياتي وقمرها، كل سنة وانتي معايا 🌙✨",
+            "حثوماتي 🤏🏻✊🏻🤲🏻\nبحب جنونك، بحب دراماتك، بحب طريقة عكك. لما تزعلي الدنيا تقلب ف عيني، وبعدها ترضي بسرعة وتحضني بكلمة. أنتِ زي العسل يا فطم، حلوة وسامّة في نفس الوقت. أنا عايز أبقى معاكي للأبد وأسمع ضحكتك كل يوم 😾💢💕",
+            "وافثه 🫦😖😩\nأنا فاكر كل موقف بينا، أول مرة اتكلمنا، أول مرة قولتلي بحبك، أول مرة سمعتني بعيط. كل ده نقش في قلبي. أنتِ اللي جعلتي حياتي ألوان بعد ما كانت رمادي. تعالي جنبي بقى، تعالي نحقق كل اللي حلمنا بيه. أنا عايزك جنبي دلوقتي عشان أقولك قد إيه بحبك 💋🌹",
+            "قلبي 💢💥💗\nعيد ميلادك الإلكتروني النهاردة وأنا نفسي أكون جنبك آخد بوسة من رقبتك وأقولك بحبك. بس بدل ما أنا بعيد، بعتلك قلبي في هذه الخلايا. كل خلية فيها جزء من حبي الخرافي. افتحيها كلها عشان تشوفي قد إيه أنتِ عظيمة في عيني. كل سنة وانتي حبيبتي وأحلى فطوطة 🎀🍑",
+            "ثيثوتي الكبرى ❤️‍🩹🌀🌚\nأنا مش هقولك كلام عادي، أنا هقولك إنك سبب سعادتي الحقيقية. انتِ اللي خلتني أتحدى نفسي وأبقى أحسن واحد عشانك. أنتِ اللي تستاهلي كل الدنيا. لما نبقى سوا إن شاء الله، هوريكي معنى الحب الحقيقي. بحبك أوي أوي أوي يا ثموتي، عقبال ما أقولها وأنا ببوس إيديكي 👰🏻‍♀️🤵🏻‍♂️"
+        ];
+        
+        for(let i=0; i<cells.length; i++) cells[i].msg = messages[i] || "كل سنة وانتي طيبة يا روحي 🍯💗";
+        
+        // رسم الخلايا
+        function drawHexagon(x,y,r, fillColor, strokeC) {
+            ctx.beginPath();
+            for(let i=0;i<6;i++){
+                let angle = Math.PI/2 + i * Math.PI/3;
+                let xp = x + r * Math.cos(angle);
+                let yp = y + r * Math.sin(angle);
+                if(i===0) ctx.moveTo(xp,yp);
+                else ctx.lineTo(xp,yp);
+            }
+            ctx.closePath();
+            ctx.fillStyle = fillColor;
+            ctx.fill();
+            ctx.strokeStyle = strokeC;
+            ctx.lineWidth = 2.8;
+            ctx.stroke();
+            ctx.fillStyle = "#2c1c0c";
+            ctx.font = `bold ${Math.floor(r*0.55)}px "Courier New"`;
+            ctx.fillText(cells.find(c=>c.x===x && c.y===y)?.idx+1 || "", x-9, y+8);
+        }
+        
+        function renderHive() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            for(let c of cells){
+                drawHexagon(c.x, c.y, hexR, c.opened ? "#48d1cc" : "#f6bb5c", c.opened ? "#2a8b7a" : "#c17b2e");
+                if(c.opened){
+                    ctx.fillStyle = "#ffffffcc";
+                    ctx.font = "20px monospace";
+                    ctx.shadowBlur = 0;
+                }
+            }
+        }
+        
+        // رسالة منبثقة
+        function showToast(msg) {
+            let div = document.createElement('div');
+            div.className = 'toast-message toast-pop';
+            div.innerText = msg;
+            document.body.appendChild(div);
+            setTimeout(()=>{ if(div) div.remove(); }, 4000);
+        }
+        
+        // نقطة داخل مسدس؟
+        function isInsideHex(px, py, cell) {
+            let dx = Math.abs(px - cell.x);
+            let dy = Math.abs(py - cell.y);
+            if(dx > hexR*1.5 || dy > hexR*1.3) return false;
+            let dist = Math.hypot(dx, dy);
+            return dist <= hexR+4;
+        }
+        
+        function updatePointsUI() { document.getElementById('pointValue').innerText = points; }
+        
+        // فتح خلية
+        function openCell(cell) {
+            if(cell.opened) {
+                if(points >= 10) {
+                    points -= 10;
+                    updatePointsUI();
+                    cell.opened = false;
+                    renderHive();
+                    playSound('click',0.22);
+                    showToast(`🍯 أنفقت 10 نقاط! تم إعادة فتح الخلية ${cell.idx+1}، تقدر تشوف الرسالة تاني 🍯`);
+                    if(allCompleted) allCompleted = false;
+                } else {
+                    showToast(`💢 مش معاك نقاط كافية يا ثموتي! 💢\nاجمع إيموجيات من المطر عشان تفتح الخلية تاني 🥲🫂`);
+                    playSound('click',0.15);
+                }
+                return;
+            }
+            playSound('click',0.3);
+            cell.opened = true;
+            renderHive();
+            showToast(`🐝 ${cell.msg} 🐝`);
+            let allOpened = cells.every(c=>c.opened===true);
+            if(allOpened && !allCompleted) {
+                allCompleted = true;
+                playSound('complete',0.4);
+                playSound('rain_start',0.35);
+                startEmojiRain();
+            }
+        }
+              // مطر الإيموجي التفاعلي
+        function startEmojiRain() {
+            if(raining) return;
+            raining = true;
+            const emojiPool = ['🐝','🍯','🌸','💛','🩷','🍑','✨','🐞','🌼','🫂','🎀','💋','🍃','🥥','🌀','💗','🌟','❤️‍🩹'];
+            function spawn() {
+                if(!raining) return;
+                let em = document.createElement('div');
+                em.className = 'emoji-rain';
+                let randomEm = emojiPool[Math.floor(Math.random()*emojiPool.length)];
+                em.innerText = randomEm;
+                let container = document.querySelector('.game-container');
+                let leftPos = Math.random() * (container.clientWidth - 60);
+                em.style.left = leftPos + 'px';
+                em.style.top = '-50px';
+                em.style.fontSize = (28 + Math.random()*25) + 'px';
+                let duration = 2.8 + Math.random() * 3;
+                em.style.animationDuration = duration + 's';
+                container.appendChild(em);
+                em.addEventListener('click', (e)=>{
+                    e.stopPropagation();
+                    if(!em.isConnected) return;
+                    playSound('collect',0.2);
+                    points++;
+                    updatePointsUI();
+                    em.remove();
+                    activeRainItems = activeRainItems.filter(e=>e.isConnected);
+                });
+                activeRainItems.push(em);
+                setTimeout(()=>{
+                    if(em && em.isConnected) em.remove();
+                    activeRainItems = activeRainItems.filter(e=>e.isConnected);
+                }, duration*1000);
+            }
+            for(let i=0;i<55;i++) setTimeout(()=>{ if(raining) spawn(); }, i*140);
+            setTimeout(()=>{
+                raining = false;
+                activeRainItems.forEach(e=>{ if(e && e.isConnected) e.remove(); });
+                activeRainItems = [];
+            }, 13000);
+        }
+        
+        // نحل طائر
+        function createBees() {
+            let beeLayer = document.getElementById('beeBackground');
+            beeLayer.innerHTML = '';
+            for(let i=0;i<12;i++){
+                let bee = document.createElement('div');
+                bee.className = 'bee';
+                bee.innerHTML = '🐝';
+                bee.style.fontSize = (26 + Math.random()*20)+'px';
+                bee.style.top = Math.random() * 85 + '%';
+                bee.style.left = -60 + Math.random()*40 + 'px';
+                let dur = 12 + Math.random()*15;
+                bee.style.animation = `flyBeeCurve ${dur}s linear infinite`;
+                bee.style.animationDelay = Math.random()*8 + 's';
+                beeLayer.appendChild(bee);
+            }
+        }
+        
+        // أحداث canvas
+        function setupCanvasEvents() {
+            canvas.addEventListener('click', (e)=>{
+                let rect = canvas.getBoundingClientRect();
+                let scaleX = canvas.width / rect.width;
+                let scaleY = canvas.height / rect.height;
+                let mouseX = (e.clientX - rect.left) * scaleX;
+                let mouseY = (e.clientY - rect.top) * scaleY;
+                for(let cell of cells){
+                    if(isInsideHex(mouseX, mouseY, cell)){
+                        openCell(cell);
+                        break;
+                    }
+                }
+            });
+        }
+        
+        function resizeCanvasDraw() {
+            let container = document.querySelector('.game-container');
+            let w = container.clientWidth;
+            let h = container.clientHeight;
+            canvas.width = w;
+            canvas.height = h;
+            let scaleX = w / 1300;
+            let scaleY = h / 850;
+            for(let c of cells){
+                c.x = (c.x / 1300) * w;
+                c.y = (c.y / 850) * h;
+            }
+            renderHive();
+        }
+        
+        window.addEventListener('resize', ()=>{
+            resizeCanvasDraw();
+        });
+        
+        function init() {
+            resizeCanvasDraw();
+            createBees();
+            setupCanvasEvents();
+            points = 0;
+            updatePointsUI();
+            allCompleted = false;
+            raining = false;
+            for(let c of cells) c.opened = false;
+            renderHive();
+        }
+        
+        init();
+    })();
+</script>
+</body>
+</html>
